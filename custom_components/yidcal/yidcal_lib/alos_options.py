@@ -19,7 +19,9 @@ that published luachs actually use:
            is the classic equivalent of 72 minutes at the Jerusalem
            equinox; 19.8° corresponds to 120. These track the season
            the way the sky actually does, which is why they diverge
-           sharply from the fixed figures at high latitude.
+           sharply from the fixed figures at high latitude. 10.2° is
+           the figure some luachs print for Talis & Tefilin: use it as
+           the Talis base with an offset of 0.
 
   degrees_visible
            The same, but measured from the VISIBLE horizon instead of
@@ -80,6 +82,7 @@ ALOS_OPTIONS: list[AlosOption] = [
     AlosOption("zmanis_96",  "zmanis",  96, "96 מינוט זמניות",  "96 zmanis minutes",  "Alos_96_Zmanis",  "96_zmanis"),
     AlosOption("zmanis_120", "zmanis", 120, "120 מינוט זמניות", "120 zmanis minutes", "Alos_120_Zmanis", "120_zmanis"),
     # ── degrees below the horizon ──
+    AlosOption("deg_10_2", "degrees", 10.2, "10.2° אונטערן האריזאנט", "10.2 degrees below the horizon", "Alos_10_2_Degrees", "10_2_degrees"),
     AlosOption("deg_16_1", "degrees", 16.1, "16.1° אונטערן האריזאנט", "16.1 degrees below the horizon", "Alos_16_1_Degrees", "16_1_degrees"),
     AlosOption("deg_18",   "degrees", 18.0, "18° אונטערן האריזאנט",   "18 degrees below the horizon",   "Alos_18_Degrees",   "18_degrees"),
     AlosOption("deg_19",   "degrees", 19.0, "19° אונטערן האריזאנט",   "19 degrees below the horizon",   "Alos_19_Degrees",   "19_degrees"),

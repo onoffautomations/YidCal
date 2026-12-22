@@ -2,7 +2,7 @@
 
 import sys
 import unittest
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 
 from zmanim.util.geo_location import GeoLocation
@@ -10,6 +10,7 @@ from zmanim.util.geo_location import GeoLocation
 sys.path.append("custom_components/yidcal")
 
 from yidcal_lib.zman_compute import (  # noqa: E402
+    all_alos_for_date,
     alos_for_date,
     alos_tallis_options,
     compute_zmanim_for_date,
@@ -53,3 +54,33 @@ class AlosTallisTests(unittest.TestCase):
                     )
                     expected[TALIS] = round_half_up(anchor + timedelta(minutes=25))
                     self.assertEqual(times(day, **options), expected)
+
+    def test_10_2_degrees_matches_published_times(self):
+        tz = ZoneInfo("America/New_York")
+        geo = GeoLocation("Suffern", 41.1483, -74.1151, "America/New_York")
+        for published in (
+            "2026-11-22T05:58:45",
+            "2026-12-06T06:12:12",
+            "2026-12-21T06:22:39",
+            "2026-12-22T06:23:09",
+            "2027-01-10T06:26:31",
+        ):
+            with self.subTest(published=published):
+                expected = datetime.fromisoformat(published).replace(tzinfo=tz)
+                actual = alos_for_date(
+                    geo=geo, tz=tz, base_date=expected.date(), option="deg_10_2",
+                )
+                self.assertLess(abs((actual - expected).total_seconds()), 3)
+
+    def test_10_2_degrees_is_an_alos_like_the_rest(self):
+        day = date(2026, 12, 20)
+        moment = alos_for_date(**LOCATION, base_date=day, option="deg_10_2")
+        self.assertEqual(
+            all_alos_for_date(**LOCATION, base_date=day)["deg_10_2"], moment,
+        )
+        # As the Talis & Tefilin base with no minutes added.
+        expected = times(day)
+        expected[TALIS] = round_half_up(moment)
+        self.assertEqual(times(day, **alos_tallis_options({
+            "tallis_tefilin_base": "deg_10_2", "tallis_tefilin_offset": 0,
+        })), expected)

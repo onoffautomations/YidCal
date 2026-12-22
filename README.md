@@ -493,7 +493,7 @@ lets you pick a different opinion, in three families:
 | ------ | ------------- | ------- |
 | **Fixed minutes** | A flat number of clock minutes before sunrise. | 60, **72 (default)**, 90, 96, 120 |
 | **Zmanis minutes** | The same numbers as *proportional* minutes — one zmanis minute is 1/60 of a GRA שעה זמנית, so the interval stretches in summer and shrinks in winter. | 72, 90, 96, 120 |
-| **Degrees** | The sun a given number of degrees below the horizon. 16.1° is the classic equivalent of 72 minutes at the Jerusalem equinox; 19.8° corresponds to 120. | 16.1°, 18°, 19°, 19.8°, 26° |
+| **Degrees** | The sun a given number of degrees below the horizon. 16.1° is the classic equivalent of 72 minutes at the Jerusalem equinox; 19.8° corresponds to 120. | 10.2°, 16.1°, 18°, 19°, 19.8°, 26° |
 | **Degrees below the visible horizon** | The same, but measured from the **visible** horizon instead of the geometric one — the depression is added to the standard sunrise zenith (90.8333°, the 50′ of refraction and solar radius that define sunrise) rather than to 90°. Some shul zmanim displays define their "sun altitude −16.1°" this way; it lands roughly five minutes earlier than the plain 16.1° at mid-latitude. Pick this one if you are matching a display that does. | 16.1° |
 
 > The daily sensors, zmanim calendars, Upcoming Shabbos and Yom Tov, and Zmanim Lookup
@@ -504,7 +504,7 @@ lets you pick a different opinion, in three families:
 **Every opinion is always available as an attribute** on `sensor.yidcal_alos`, whichever
 one you select: `Alos_60_Minutes`, `Alos_72_Minutes`, `Alos_90_Minutes`, `Alos_96_Minutes`,
 `Alos_120_Minutes`, `Alos_72_Zmanis`, `Alos_90_Zmanis`, `Alos_96_Zmanis`, `Alos_120_Zmanis`,
-`Alos_16_1_Degrees`, `Alos_18_Degrees`, `Alos_19_Degrees`, `Alos_19_8_Degrees`,
+`Alos_10_2_Degrees`, `Alos_16_1_Degrees`, `Alos_18_Degrees`, `Alos_19_Degrees`, `Alos_19_8_Degrees`,
 `Alos_26_Degrees`, `Alos_16_1_Degrees_Visible`.
 
 **Optional extra Alos sensors.** On the same page, `צולייגען עקסטערע עלות סענסארס` lets
@@ -521,6 +521,7 @@ sensor.yidcal_alos_72_zmanis
 sensor.yidcal_alos_90_zmanis
 sensor.yidcal_alos_96_zmanis
 sensor.yidcal_alos_120_zmanis
+sensor.yidcal_alos_10_2_degrees
 sensor.yidcal_alos_16_1_degrees
 sensor.yidcal_alos_18_degrees
 sensor.yidcal_alos_19_degrees
@@ -535,7 +536,8 @@ attributes as the main sensor.
 **Which Alos Talis & Tefilin counts from.** `פון וועלכן עלות זאל גערעכנט ווערן טלית ותפילין`
 defaults to **פאלג דעם הויפט עלות** — follow whatever the primary Alos is set to, so
 changing the opinion above carries the Talis time with it. Pick any specific opinion
-instead to pin it independently of the primary.
+instead to pin it independently of the primary. For luachs that print Talis & Tefilin
+at 10.2° below the horizon, pick **10.2°** here and set the minutes to `0`.
 
 > ⚠️ Unticking an extra Alos sensor later does **not** auto-delete the entity. Remove it
 > manually via **Settings → Entities**.
